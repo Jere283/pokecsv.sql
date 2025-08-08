@@ -3,7 +3,7 @@ create table pokequeue.[status](
     [description] VARCHAR(255) NOT NULL
 )
 
-INSERT INTO pokequeue.[statuses] ([description]) 
+INSERT INTO pokequeue.[status] ([description]) 
 VALUES ('sent'),('inprogress'),('completed'),('failed');
 
 
