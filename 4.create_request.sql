@@ -1,18 +1,24 @@
-create PROCEDURE pokequeue.create_poke_request(
-    @type NVARCHAR(255)
+CREATE PROCEDURE pokequeue.create_poke_request
+(
+    @type NVARCHAR(255),
+    @sample_size INT = NULL  -- optional parameter with default NULL
 )
-AS 
+AS
+BEGIN
+    SET NOCOUNT ON;
 
-SET NOCOUNT ON;
+    INSERT INTO pokequeue.requests (
+        [type],
+        [url],
+        id_status,
+        sample_size
+    )
+    VALUES (
+        @type,
+        '',
+        (SELECT id FROM pokequeue.status WHERE description = 'sent'),
+        @sample_size
+    );
 
-insert into pokequeue.requests(
-    [type]
-    , [url]
-    , id_status
-) values(
-    @type
-    , ''
-    , ( select id from pokequeue.status where description = 'sent' )
-)
-
-select max(id) as id from pokequeue.requests;
+    SELECT MAX(id) AS id FROM pokequeue.requests;
+END;
